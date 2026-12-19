@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Taeha Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wa-bg-deep: #0b141a;
+      --wa-panel: #111b21;
+      --wa-header: #202c33;
+      --wa-hover: #2a3942;
+      --wa-input-bg: #2a3942;
+      --wa-border: #222e35;
+      --wa-green: #00a884;
+      --wa-green-dark: #005c4b;
+      --wa-text: #e9edef;
+      --wa-muted: #8696a0;
+      --wa-blue-tick: #53bdeb;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--wa-bg-deep);
+      color: var(--wa-text);
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* ================= شاشة تسجيل الدخول (ستايل WhatsApp Web) ================= */
+    #login-screen {
+      width: 100%;
+      height: 100dvh;
+      background: linear-gradient(to bottom, #00a884 220px, #0b141a 220px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--wa-panel);
+      border-radius: 14px;
+      padding: 32px 28px;
+      box-shadow: 0 17px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid var(--wa-border);
+    }
+
+    .wa-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .wa-logo-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--wa-green);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .wa-brand h1 {
+      font-size: 24px;
+      color: var(--wa-text);
+    }
+
+    .login-sub {
+      text-align: center;
+      font-size: 13px;
+      color: var(--wa-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--wa-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #374248;
+      background: var(--wa-input-bg);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--wa-green);
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--wa-green);
+      color: #111b21;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-wa:hover {
+      background: #06cf9c;
+    }
+
+    /* ================= واجهة WhatsApp Web الكاملة ================= */
+    #app-shell {
+      display: none;
+      width: 100vw;
+      height: 100dvh;
+      background: var(--wa-panel);
+    }
+
+    /* القائمة الجانبية اليمنى (قائمة الدردشات) */
+    .chats-sidebar {
+      width: 360px;
+      background: var(--wa-panel);
+      border-left: 1px solid var(--wa-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-top {
+      height: 60px;
+      background: var(--wa-header);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #374248;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .verified-icon {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--wa-blue-tick);
+      color: #111b21;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .top-icons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .circle-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--wa-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .circle-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--wa-text);
+    }
+
+    /* شريط بدء محادثة جديدة بالرقم */
+    .search-bar-wrap {
+      padding: 8px 12px;
+      background: var(--wa-panel);
+      border-bottom: 1px solid var(--wa-border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-bar-wrap input {
+      flex: 1;
+      background: var(--wa-header);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: var(--wa-text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-bar-wrap button {
+      background: var(--wa-green);
+      color: #111b21;
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(134, 150, 160, 0.12);
+      transition: background 0.15s;
+    }
+
+    .chat-row:hover {
+      background: var(--wa-header);
+    }
+
+    .chat-row.active {
+      background: var(--wa-hover);
+    }
+
+    .chat-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .chat-row-top h4 {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-row-sub {
+      font-size: 13px;
+      color: var(--wa-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* منطقة المحادثة اليسرى */
+    .conversation-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #0b141a;
+      position: relative;
+    }
+
+    /* خلفية واتساب المنقوشة */
+    .conversation-area::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .chat-header {
+      height: 60px;
+      background: var(--wa-header);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      border-bottom: 1px solid var(--wa-border);
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--wa-text);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .chat-header-text h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .chat-header-text span {
+      font-size: 12px;
+      color: var(--wa-green);
+    }
+
+    #pinned-notice {
+      display: none;
+      background: #182229;
+      color: var(--wa-blue-tick);
+      padding: 8px 16px;
+      font-size: 13px;
+      z-index: 2;
+      border-bottom: 1px solid var(--wa-border);
+      text-align: center;
+    }
+
+    /* صندوق الرسائل */
+    #messages-container {
+      flex: 1;
+      padding: 18px 6%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 72%;
+      padding: 7px 11px 6px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      position: relative;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+      word-wrap: break-word;
+    }
+
+    .msg-row.incoming {
+      background: var(--wa-header);
+      align-self: flex-start;
+      border-top-right-radius: 0;
+    }
+
+    .msg-row.outgoing {
+      background: var(--wa-green-dark);
+      align-self: flex-end;
+      border-top-left-radius: 0;
+    }
+
+    .msg-sender-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #53bdeb;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .msg-row.outgoing .msg-sender-name {
+      display: none;
+    }
+
+    .msg-photo {
+      max-width: 260px;
+      border-radius: 6px;
+      margin: 4px 0;
+    }
+
+    .msg-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: rgba(233, 237, 239, 0.65);
+      margin-top: 2px;
+    }
+
+    .blue-ticks {
+      color: var(--wa-blue-tick);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* ================= منطقة الكتابة السفلية (واضحة وبارزة زي واتساب بالظبط) ================= */
+    .wa-footer {
+      min-height: 64px;
+      background: var(--wa-header);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 3;
+      border-top: 1px solid #313d45;
+    }
+
+    .wa-input-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #2a3942;
+      border: 1px solid #3b4a54;
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+
+    .wa-input-box:focus-within {
+      border-color: var(--wa-green);
+    }
+
+    .wa-input-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 15px;
+      padding: 9px 8px;
+      outline: none;
+    }
+
+    .wa-input-box input::placeholder {
+      color: #aebac1;
+    }
+
+    .wa-send-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--wa-green);
+      color: #111b21;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: 0.15s;
+    }
+
+    .wa-send-btn:hover {
+      background: #06cf9c;
+      transform: scale(1.04);
+    }
+
+    /* شريط الإيموجي المنبثق */
+    #emoji-bar {
+      display: none;
+      background: var(--wa-header);
+      padding: 8px 16px;
+      gap: 12px;
+      border-top: 1px solid var(--wa-border);
+      z-index: 3;
+    }
+
+    #emoji-bar button {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* نافذة تحكم المطور */
+    #admin-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .admin-card {
+      background: var(--wa-panel);
+      width: 100%;
+      max-width: 400px;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--wa-border);
+    }
+
+    .admin-card h3 {
+      color: var(--wa-green);
+      margin-bottom: 14px;
+    }
+
+    .btn-admin-action {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* التجاوب مع الموبايل */
+    @media (max-width: 768px) {
+      .chats-sidebar { width: 100%; }
+      .conversation-area { display: none; width: 100%; }
+      #app-shell.mobile-chat-active .chats-sidebar { display: none; }
+      #app-shell.mobile-chat-active .conversation-area { display: flex; }
+      .back-btn { display: inline-block; }
+      #messages-container { padding: 14px 12px; }
+      .msg-row { max-width: 84%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. شاشة تسجيل الدخول -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="wa-brand">
+        <div class="wa-logo-circle">💬</div>
+        <h1>Taeha Chat</h1>
+      </div>
+      <p class="login-sub">سجّل دخولك برقم الموبايل ورمز PIN لبدء المحادثة</p>
+
+      <div class="form-group">
+        <label>الاسم</label>
+        <input type="text" id="inp-name" placeholder="اكتب اسمك هنا..." />
+      </div>
+      <div class="form-group">
+        <label>رقم الموبايل</label>
+        <input type="tel" id="inp-phone" dir="ltr" placeholder="+201028316330" />
+      </div>
+      <div class="form-group">
+        <label>رمز حماية الحساب PIN (4 أرقام)</label>
+        <input type="password" id="inp-pin" maxlength="4" dir="ltr" placeholder="••••" />
+      </div>
+
+      <button class="btn-wa" onclick="handleLogin()">متابعة</button>
+      <p id="err-msg" style="color:#ef4444; font-size:13px; text-align:center; margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- 2. واجهة WhatsApp Web -->
+  <div id="app-shell">
+    <!-- القائمة الجانبية للمحادثات -->
+    <aside class="chats-sidebar">
+      <div class="sidebar-top">
+        <div class="profile-chip">
+          <div class="avatar" id="user-avatar" style="background:#00a884; color:#111b21;">T</div>
+          <div class="profile-name" id="user-title">Taeha</div>
+        </div>
+        <div class="top-icons">
+          <button class="circle-icon-btn" id="dev-btn" style="display:none; color:#53bdeb;" title="لوحة المطور" onclick="toggleAdmin(true)">👑</button>
+          <button class="circle-icon-btn" title="تسجيل خروج" onclick="handleLogout()">🚪</button>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="tel" id="dm-phone-input" dir="ltr" placeholder="بدء دردشة برقم (+2010...)" />
+        <button onclick="addPrivateChat()">دردشة</button>
+      </div>
+
+      <div class="chat-list">
+        <div class="chat-row active" id="row-global" onclick="openChat('global', 'المجموعة العامة (Taeha Chat)')">
+          <div class="avatar" style="background:#00a884; color:#111b21;">🌍</div>
+          <div class="chat-row-info">
+            <div class="chat-row-top">
+              <h4>المجموعة العامة (Taeha Chat)</h4>
+            </div>
+            <div class="chat-row-sub">اضغط للدخول إلى الشات الجماعي</div>
+          </div>
+        </div>
+
+        <div id="dm-list"></div>
+      </div>
+    </aside>
+
+    <!-- نافذة المحادثة -->
+    <section class="conversation-area">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button class="back-btn" onclick="backToChats()">➔</button>
+          <div class="avatar" id="header-avatar" style="background:#00a884; color:#111b21;">🌍</div>
+          <div class="chat-header-text">
+            <h3 id="header-title">المجموعة العامة (Taeha Chat)</h3>
+            <span>متصل الآن</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="pinned-notice"></div>
+
+      <div id="messages-container"></div>
+
+      <div id="emoji-bar">
+        <button onclick="insertEmoji('😀')">😀</button>
+        <button onclick="insertEmoji('😂')">😂</button>
+        <button onclick="insertEmoji('❤️')">❤️</button>
+        <button onclick="insertEmoji('🔥')">🔥</button>
+        <button onclick="insertEmoji('👍')">👍</button>
+        <button onclick="insertEmoji('👑')">👑</button>
+        <button onclick="insertEmoji('🫡')">🫡</button>
+      </div>
+
+      <!-- منطقة الكتابة الواضحة والبارزة -->
+      <footer class="wa-footer">
+        <button class="circle-icon-btn" title="رموز تعبيرية" onclick="toggleEmojis()">😊</button>
+        <label class="circle-icon-btn" style="cursor:pointer;" title="إرسال صورة">
+          📎
+          <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event)" />
+        </label>
+
+        <div class="wa-input-box">
+          <input type="text" id="chat-input" placeholder="اكتب رسالة" autocomplete="off" onkeypress="if(event.key==='Enter') sendMsg()" />
+        </div>
+
+        <button class="wa-send-btn" title="إرسال" onclick="sendMsg()">➤</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- 3. نافذة تحكم المطور -->
+  <div id="admin-modal">
+    <div class="admin-card">
+      <h3>👑 إدارة Taeha Chat</h3>
+      <div class="form-group">
+        <label>رسالة مثبتة أعلى الشات</label>
+        <input type="text" id="pin-text" placeholder="اكتب الإعلان..." />
+        <button class="btn-admin-action" style="background:#00a884; color:#111b21;" onclick="updatePinned()">حفظ الإعلان</button>
+      </div>
+      <div class="form-group">
+        <label>حظر أو فك حظر رقم</label>
+        <input type="tel" id="ban-target" dir="ltr" placeholder="+2010xxxxxxxx" />
+        <div style="display:flex; gap:8px;">
+          <button class="btn-admin-action" style="background:#ef4444;" onclick="banUser(true)">حظر</button>
+          <button class="btn-admin-action" style="background:#0284c7;" onclick="banUser(false)">فك الحظر</button>
+        </div>
+      </div>
+      <button class="btn-admin-action" style="background:#d97706;" onclick="wipeRoom()">🗑️ مسح رسائل هذه المحادثة</button>
+      <button class="btn-admin-action" style="background:#374248;" onclick="toggleAdmin(false)">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const DEV_PHONE = "+201028316330";
+    let me = null;
+    let currentChatId = "global";
+
+    const readDB = (k, def) => JSON.parse(localStorage.getItem(k) || JSON.stringify(def));
+    const writeDB = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    window.onload = () => {
+      const session = readDB("wa_taeha_session", null);
+      if (session) startSession(session);
+    };
+
+    function handleLogin() {
+      const name = document.getElementById("inp-name").value.trim();
+      const phone = document.getElementById("inp-phone").value.trim();
+      const pin = document.getElementById("inp-pin").value.trim();
+      const err = document.getElementById("err-msg");
+
+      if (!name || !phone || pin.length < 4) {
+        err.textContent = "أدخل الاسم ورقم الموبايل ورمز PIN من 4 أرقام.";
+        return;
+      }
+
+      const banned = readDB("wa_taeha_banned", {});
+      if (banned[phone]) {
+        err.textContent = "هذا الرقم محظور من الإدارة.";
+        return;
+      }
+
+      const users = readDB("wa_taeha_users", {});
+      if (users[phone]) {
+        if (users[phone].pin !== pin) {
+          err.textContent = "رمز الـ PIN غير صحيح لهذا الرقم!";
+          return;
+        }
+        users[phone].name = name;
+      } else {
+        users[phone] = { name, phone, pin };
+      }
+
+      writeDB("wa_taeha_users", users);
+      const userObj = { name, phone, isDev: phone === DEV_PHONE };
+      writeDB("wa_taeha_session", userObj);
+      startSession(userObj);
+    }
+
+    function startSession(user) {
+      me = user;
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app-shell").style.display = "flex";
+      document.getElementById("user-avatar").textContent = user.name.charAt(0).toUpperCase();
+      document.getElementById("user-title").innerHTML = user.isDev
+        ? `${user.name} <span class="verified-icon" title="المطور">✓</span>`
+        : user.name;
+
+      if (user.isDev) {
+        document.getElementById("dev-btn").style.display = "flex";
+      }
+
+      renderPinned();
+      renderDMList();
+      renderMessages();
+    }
+
+    function handleLogout() {
+      localStorage.removeItem("wa_taeha_session");
+      location.reload();
+    }
+
+    function addPrivateChat() {
+      const target = document.getElementById("dm-phone-input").value.trim();
+      if (!target || target === me.phone) return alert("اكتب رقم صحيح مختلف عن رقمك!");
+      const chatId = [me.phone, target].sort().join("_");
+      const list = readDB("wa_taeha_dms_" + me.phone, []);
+      if (!list.includes(target)) {
+        list.push(target);
+        writeDB("wa_taeha_dms_" + me.phone, list);
+      }
+      document.getElementById("dm-phone-input").value = "";
+      renderDMList();
+      openChat(chatId, target);
+    }
+
+    function renderDMList() {
+      const box = document.getElementById("dm-list");
+      box.innerHTML = "";
+      const list = readDB("wa_taeha_dms_" + me.phone, []);
+      const users = readDB("wa_taeha_users", {});
+
+      list.forEach(phone => {
+        const chatId = [me.phone, phone].sort().join("_");
+        const title = users[phone]?.name || phone;
+        const row = document.createElement("div");
+        row.className = "chat-row" + (currentChatId === chatId ? " active" : "");
+        row.onclick = () => openChat(chatId, title);
+        row.innerHTML = `
+          <div class="avatar">${title.charAt(0).toUpperCase()}</div>
+          <div class="chat-row-info">
+            <div class="chat-row-top"><h4>${title}</h4></div>
+            <div class="chat-row-sub" dir="ltr" style="text-align:right;">${phone}</div>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function openChat(chatId, title) {
+      currentChatId = chatId;
+      document.getElementById("header-title").textContent = title;
+      document.getElementById("header-avatar").textContent = chatId === "global" ? "🌍" : title.charAt(0).toUpperCase();
+      document.getElementById("row-global").classList.toggle("active", chatId === "global");
+      document.getElementById("app-shell").classList.add("mobile-chat-active");
+      renderDMList();
+      renderMessages();
+    }
+
+    function backToChats() {
+      document.getElementById("app-shell").classList.remove("mobile-chat-active");
+    }
+
+    function toggleEmojis() {
+      const bar = document.getElementById("emoji-bar");
+      bar.style.display = bar.style.display === "flex" ? "none" : "flex";
+    }
+
+    function insertEmoji(em) {
+      const inp = document.getElementById("chat-input");
+      inp.value += em;
+      inp.focus();
+    }
+
+    function sendMsg() {
+      const inp = document.getElementById("chat-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      storeMsg({ text });
+      inp.value = "";
+      document.getElementById("emoji-bar").style.display = "none";
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => storeMsg({ image: reader.result });
+      reader.readAsDataURL(file);
+    }
+
+    function storeMsg(data) {
+      const db = readDB("wa_taeha_messages", {});
+      if (!db[currentChatId]) db[currentChatId] = [];
+      db[currentChatId].push({
+        name: me.name,
+        phone: me.phone,
+        isDev: me.isDev,
+        text: data.text || "",
+        image: data.image || "",
+        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+      });
+      writeDB("wa_taeha_messages", db);
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const container = document.getElementById("messages-container");
+      container.innerHTML = "";
+      const db = readDB("wa_taeha_messages", {});
+      const msgs = db[currentChatId] || [];
+
+      msgs.forEach(m => {
+        const isOut = m.phone === me.phone;
+        const div = document.createElement("div");
+        div.className = "msg-row " + (isOut ? "outgoing" : "incoming");
+        const tick = m.isDev ? `<span class="verified-icon">✓</span>` : "";
+        const photo = m.image ? `<img src="${m.image}" class="msg-photo" />` : "";
+        div.innerHTML = `
+          <div class="msg-sender-name">${m.name} ${tick}</div>
+          ${m.text ? `<div>${m.text}</div>` : ""}
+          ${photo}
+          <div class="msg-footer">
+            <span>${m.time}</span>
+            ${isOut ? `<span class="blue-ticks">✓✓</span>` : ""}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function toggleAdmin(show) {
+      document.getElementById("admin-modal").style.display = show ? "flex" : "none";
+    }
+
+    function updatePinned() {
+      localStorage.setItem("wa_taeha_pinned", document.getElementById("pin-text").value.trim());
+      renderPinned();
+      toggleAdmin(false);
+    }
+
+    function renderPinned() {
+      const el = document.getElementById("pinned-notice");
+      const txt = localStorage.getItem("wa_taeha_pinned");
+      if (txt) {
+        el.style.display = "block";
+        el.textContent = "📌 " + txt;
+      } else {
+        el.style.display = "none";
+      }
+    }
+
+    function banUser(state) {
+      const target = document.getElementById("ban-target").value.trim();
+      if (!target) return alert("اكتب الرقم!");
+      const banned = readDB("wa_taeha_banned", {});
+      banned[target] = state;
+      writeDB("wa_taeha_banned", banned);
+      alert(state ? "تم الحظر" : "تم فك الحظر");
+    }
+
+    function wipeRoom() {
+      if (confirm("مسح كل رسائل المحادثة الحالية؟")) {
+        const db = readDB("wa_taeha_messages", {});
+        db[currentChatId] = [];
+        writeDB("wa_taeha_messages", db);
+        renderMessages();
+        toggleAdmin(false);
+      }
+    }
+  </script>
+</body>
+</html>
