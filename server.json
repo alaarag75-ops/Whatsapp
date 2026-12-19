@@ -1,0 +1,15 @@
+{
+  "appName": "Taeha Chat",
+  "version": "2.0.0",
+  "cloudDbUrl": "https://api.npoint.io/c4314966e64969ca05c5",
+  "pollIntervalMs": 3500,
+  "superAdmins": [
+    "+201028316330"
+  ],
+  "verifiedNumbers": [
+    "+201028316330"
+  ],
+  "allowRegistration": true,
+  "maxMessagesStored": 300,
+  "maxStatusesStored": 40
+}
